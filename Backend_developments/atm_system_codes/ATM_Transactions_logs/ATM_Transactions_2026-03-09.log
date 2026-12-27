@@ -1,9 +1,0 @@
-2026-03-09 09:19:38,168 - INFO - merge logged in to the ATM system.
-2026-03-09 09:19:39,250 - INFO - merge checked account balance.
-2026-03-09 09:19:43,173 - INFO - merge deposited 1523.0 money.
-2026-03-09 09:19:49,944 - INFO - merge withdrawal 1500.0 money.
-2026-03-09 09:19:54,447 - INFO - merge withdrawal 23.0 money.
-2026-03-09 09:19:55,472 - INFO - merge exited ATM system
-2026-03-09 10:54:26,725 - INFO - merge logged in to the ATM system.
-2026-03-09 10:54:28,354 - INFO - merge checked account balance.
-2026-03-09 10:54:29,903 - INFO - merge exited ATM system
