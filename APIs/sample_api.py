@@ -261,6 +261,7 @@ def update_user(user_id: int, updated_user: dict):
 
     return {"error": "User not found"}
 
+from fastapi import HTTPException
 
 @app.get("/details")
 def search_users(
@@ -280,19 +281,24 @@ def search_users(
         "dob": dob
     }
 
-    results = users
+    # Remove parameters that were not provided
+    filters = {
+        key: value for key, value in filters.items()
+        if value is not None
+    }
 
-    for key, value in filters.items():
-        if value is not None:
-            results = [
-                user for user in results
-                if user[key] == value
-            ]
+    # If no parameters are provided, return all users
+    if not filters:
+        return users
 
-    if not results:
-        return {"message": "No matching users found"}
+    for user in users:
+        if all(user[key] == value for key, value in filters.items()):
+            return user
 
-    return results
+    raise HTTPException(
+        status_code=404,
+        detail="No user found matching all the given parameters"
+    )
 
 
 
